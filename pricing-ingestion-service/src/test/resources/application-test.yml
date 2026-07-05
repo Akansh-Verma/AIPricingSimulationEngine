@@ -1,0 +1,26 @@
+spring:
+  datasource:
+    url: jdbc:h2:mem:pricing;MODE=PostgreSQL;DB_CLOSE_DELAY=-1;DATABASE_TO_LOWER=TRUE
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.H2Dialect
+
+app:
+  jwt:
+    secret: "test-secret-key-for-unit-tests-must-be-at-least-32-characters-long!"
+    expiration: 3600000
+    refresh-expiration: 86400000
+  seed-users:
+    enabled: false
+
+pricing:
+  upload:
+    max-per-hour: 1000
+  storage:
+    base-path: ${java.io.tmpdir}/pricing-test-uploads

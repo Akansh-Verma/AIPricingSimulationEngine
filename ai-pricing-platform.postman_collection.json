@@ -1,0 +1,72 @@
+{
+  "info": {
+    "name": "AI Pricing Platform - Phase 1",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "File ingestion and scenario comparison APIs"
+  },
+  "variable": [
+    { "key": "BASE_URL", "value": "http://localhost:8080" },
+    { "key": "fileId", "value": "" },
+    { "key": "baselineFileId", "value": "" },
+    { "key": "currentFileId", "value": "" },
+    { "key": "scenarioId", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "Upload Triad CSV",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            { "key": "file", "type": "file", "src": "triad_202406.csv" },
+            { "key": "fileType", "value": "TRIAD", "type": "text" },
+            { "key": "uploadedBy", "value": "user@example.com", "type": "text" }
+          ]
+        },
+        "url": "{{BASE_URL}}/api/v1/files/upload"
+      }
+    },
+    {
+      "name": "Get File Metadata",
+      "request": {
+        "method": "GET",
+        "url": "{{BASE_URL}}/api/v1/files/{{fileId}}"
+      }
+    },
+    {
+      "name": "List Files",
+      "request": {
+        "method": "GET",
+        "url": "{{BASE_URL}}/api/v1/files?page=0&size=20"
+      }
+    },
+    {
+      "name": "Compare Scenarios",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"baselineFileId\": \"{{baselineFileId}}\",\n  \"currentFileId\": \"{{currentFileId}}\"\n}"
+        },
+        "url": "{{BASE_URL}}/api/v1/scenarios/compare"
+      }
+    },
+    {
+      "name": "Get Scenario",
+      "request": {
+        "method": "GET",
+        "url": "{{BASE_URL}}/api/v1/scenarios/{{scenarioId}}"
+      }
+    },
+    {
+      "name": "Get Scenario Deltas",
+      "request": {
+        "method": "GET",
+        "url": "{{BASE_URL}}/api/v1/scenarios/{{scenarioId}}/delta"
+      }
+    }
+  ]
+}
